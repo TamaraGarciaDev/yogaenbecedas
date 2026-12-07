@@ -1,7 +1,9 @@
 <header>
   <div class="contenedor barra">
-    <!-- No es un enlace: solo el dibujo de la silueta abre, sin avisar, el acceso privado -->
-    <div class="marca"><app-logo animado (siluetaPulsada)="abrirAcceso()" /></div>
+    <!-- El nombre lleva al inicio; el dibujo de la silueta abre, sin avisar, el acceso privado -->
+    <div class="marca">
+      <app-logo animado (siluetaPulsada)="abrirAcceso()" (nombrePulsado)="irAlInicio()" />
+    </div>
 
     <button
       class="hamburguesa"

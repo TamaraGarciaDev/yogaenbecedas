@@ -43,6 +43,14 @@ export class Header {
     this.router.navigateByUrl('/acceso');
   }
 
+  /** El nombre lleva al inicio; si ya se está en él, sube arriba del todo */
+  protected irAlInicio(): void {
+    this.menuAbierto.set(false);
+    if (this.router.url.split('#')[0] === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
   protected alDesplazar(): void {
     this.desplazada.set(window.scrollY > 4);
   }

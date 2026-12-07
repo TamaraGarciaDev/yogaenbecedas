@@ -39,6 +39,17 @@ svg * {
   animation: dibujar 2.8s var(--suave) 0.2s backwards;
 }
 
-:host(.animado) span {
+:host(.animado) .nombre {
   animation: fundir 1.4s var(--suave) 1.2s backwards;
+}
+
+/* El nombre lleva al inicio: se ve igual que antes y solo cambia de color al pasar por encima */
+.nombre {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.4s var(--suave);
+}
+
+.nombre:hover {
+  color: var(--terracota-oscuro);
 }

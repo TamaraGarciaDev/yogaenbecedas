@@ -1,7 +1,8 @@
 import { booleanAttribute, Component, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-logo',
   styleUrl: './logo.css',
   templateUrl: './logo.html',
@@ -13,4 +14,7 @@ export class Logo {
 
   /** Al pulsar el dibujo de la silueta (la cabecera lo usa como acceso oculto a la zona privada) */
   readonly siluetaPulsada = output<MouseEvent>();
+
+  /** Al pulsar el nombre, que lleva al inicio */
+  readonly nombrePulsado = output<void>();
 }

@@ -1,5 +1,27 @@
+/* Cabecera fija arriba al hacer scroll (móvil y escritorio) */
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: block;
+  transition: box-shadow 0.5s var(--suave);
+}
+
+/* En cuanto se baja un poco aparece una sombra suave que la separa del contenido */
+:host(.desplazada) {
+  box-shadow: 0 6px 20px rgb(63 74 50 / 10%);
+}
+
 header {
   background: var(--crema);
+}
+
+/* En móvil el menú desplegado no puede pasar del alto de la pantalla */
+@media (max-width: 860px) {
+  nav.abierto {
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+  }
 }
 
 .barra {

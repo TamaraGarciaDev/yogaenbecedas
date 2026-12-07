@@ -27,7 +27,7 @@ const RESENAS: Resena[] = [
     texto:
       'Feliz de tener yoga en mi pueblo. Pueblo rural, de la España vaciada.\n' +
       'El yoga nos aporta salud, ejercicio para estar activos y punto de convivencia.\n' +
-      'Gracias Sar.',
+      'Gracias Shat Kirpal.',
   },
   {
     nombre: 'Gema',
@@ -40,7 +40,7 @@ const RESENAS: Resena[] = [
 ];
 
 /** Cada cuánto pasa sola a la siguiente reseña */
-const INTERVALO = 6000;
+const INTERVALO = 7000;
 
 /**
  * Carrusel de reseñas. Avanza solo cada pocos segundos y además se puede pasar con las flechas,

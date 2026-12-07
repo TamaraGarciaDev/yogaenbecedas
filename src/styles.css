@@ -158,7 +158,7 @@ a {
   border: 1px solid var(--salvia);
   border-radius: 16px;
   background: var(--arena);
-  scroll-margin-top: 24px;
+  scroll-margin-top: 110px;
   transition:
     transform 0.5s var(--suave),
     box-shadow 0.5s var(--suave);

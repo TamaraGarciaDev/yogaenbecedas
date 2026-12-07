@@ -4,21 +4,16 @@ footer {
   color: var(--crema);
 }
 
+/* El logo y el nombre ya se ven siempre en la cabecera fija: el pie solo lleva el menú (en móvil) y el © */
 .barra {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 32px;
-}
-
-.marca {
-  text-decoration: none;
+  justify-content: center;
 }
 
 ul {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 4px 24px;
   margin: 0;
   padding: 0;
@@ -58,12 +53,6 @@ nav a:hover {
   stroke-linejoin: round;
 }
 
-.lema {
-  margin: 0;
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-}
-
 .copyright {
   margin-block: 16px 0;
   color: var(--salvia);
@@ -73,4 +62,19 @@ nav a:hover {
 
 :focus-visible {
   outline-color: var(--crema);
+}
+
+/* Escritorio: el menú ya está siempre a la vista en la cabecera fija, así que el pie solo lleva el © */
+@media (min-width: 861px) {
+  footer {
+    padding-block: 18px;
+  }
+
+  .barra {
+    display: none;
+  }
+
+  .copyright {
+    margin-top: 0;
+  }
 }

@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ENLACES } from '../enlaces';
-import { Logo } from '../logo/logo';
 
 @Component({
-  imports: [RouterLink, Logo],
+  imports: [RouterLink],
   selector: 'app-footer',
   styleUrl: './footer.css',
   templateUrl: './footer.html',

@@ -1,0 +1,224 @@
+:host {
+  display: block;
+}
+
+.resenas {
+  position: relative;
+  overflow: hidden;
+  padding-block: 32px 24px;
+  background: var(--salvia);
+}
+
+.rejilla {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.comillas {
+  align-self: start;
+  color: var(--terracota-oscuro);
+  font-family: var(--fuente-titulos);
+  font-size: 5rem;
+  line-height: 1;
+}
+
+/* ---------- Carrusel ---------- */
+
+.carrusel {
+  min-width: 0;
+  max-width: 34rem;
+}
+
+/*
+ * Las reseñas van en fila y se desliza de una en una (scroll-snap).
+ * Todas miden lo que la más alta, así la sección no cambia de altura al pasar.
+ */
+.pista {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 12px;
+}
+
+.pista::-webkit-scrollbar {
+  display: none;
+}
+
+.diapositiva {
+  margin: 0;
+  padding-right: 4px;
+  scroll-snap-align: start;
+  transition: opacity 0.8s var(--suave);
+}
+
+/* La reseña que se va se difumina mientras entra la siguiente */
+.diapositiva[aria-hidden='true'] {
+  opacity: 0.25;
+}
+
+blockquote {
+  margin: 0 0 10px;
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+  line-height: 1.4;
+  white-space: pre-line;
+}
+
+figcaption {
+  color: var(--oliva-oscuro);
+  font-family: var(--fuente-acento);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+figcaption::before {
+  content: '— ';
+}
+
+/* ---------- Flechas y puntos ---------- */
+
+.controles {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.flecha {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--oliva-oscuro);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--oliva-oscuro);
+  font: 700 1.1rem var(--fuente-texto);
+  cursor: pointer;
+  transition:
+    background-color 0.4s var(--suave),
+    color 0.4s var(--suave),
+    transform 0.4s var(--suave);
+}
+
+.flecha:hover {
+  background: var(--oliva-oscuro);
+  color: var(--crema);
+  transform: translateY(-2px);
+}
+
+/* El botón de pausa va algo separado y más discreto */
+.pausa {
+  width: 34px;
+  height: 34px;
+  margin-left: 6px;
+  border-color: rgb(63 74 50 / 45%);
+}
+
+.pausa svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.puntos {
+  display: flex;
+  gap: 8px;
+}
+
+.punto {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--salvia-claro);
+  cursor: pointer;
+  transition:
+    width 0.5s var(--suave),
+    background-color 0.5s var(--suave);
+}
+
+/* El punto activo se alarga, como una respiración */
+.punto.activo {
+  width: 28px;
+  background: var(--terracota-oscuro);
+}
+
+/* Área táctil algo mayor que el punto visible */
+.punto {
+  position: relative;
+}
+
+.punto::after {
+  content: '';
+  position: absolute;
+  inset: -10px -4px;
+}
+
+:focus-visible {
+  outline-color: var(--oliva-oscuro);
+}
+
+/* ---------- Foto y hoja decorativas ---------- */
+
+.foto {
+  width: 170px;
+  height: auto;
+  margin-right: 110px;
+  border-radius: 58% 42% 46% 54% / 52% 48% 56% 44%;
+  animation: forma-organica 16s ease-in-out infinite;
+}
+
+.hoja {
+  position: absolute;
+  right: 3%;
+  bottom: -6px;
+  height: 90%;
+  width: auto;
+  opacity: 0.6;
+  transform-origin: bottom center;
+  animation: mecer 10s ease-in-out infinite reverse;
+}
+
+@media (max-width: 860px) {
+  .rejilla {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .foto,
+  .hoja {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .rejilla {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .comillas {
+    height: 0.6em;
+    text-align: center;
+  }
+
+  .diapositiva {
+    text-align: center;
+  }
+
+  .controles {
+    justify-content: center;
+  }
+}

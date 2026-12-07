@@ -1,0 +1,68 @@
+/*
+ * --progreso (0 a 1) lo pone la directiva appScroll según se desplaza la página.
+ * Sin JavaScript o con movimiento reducido vale 1: la serpiente se ve completa.
+ */
+:host {
+  display: block;
+  /* Asciende un poco al hacer scroll, como la energía que sube */
+  translate: 0 calc(var(--recorrido, 0px) * -0.06);
+}
+
+svg {
+  display: block;
+  width: auto;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.columna {
+  stroke: var(--salvia);
+  stroke-width: 3;
+}
+
+.energia {
+  stroke: var(--terracota);
+  stroke-width: 3.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--progreso, 1));
+}
+
+/* Cada chakra se enciende cuando la energía llega a su altura */
+.chakras circle {
+  --n: 0;
+  fill: var(--oliva-oscuro);
+  opacity: clamp(0.15, var(--progreso, 1) * 6 - var(--n) + 1, 1);
+  transition: opacity 0.4s var(--suave);
+}
+
+.chakras circle:nth-child(2) {
+  --n: 1;
+}
+
+.chakras circle:nth-child(3) {
+  --n: 2;
+}
+
+.chakras circle:nth-child(4) {
+  --n: 3;
+}
+
+.chakras circle:nth-child(5) {
+  --n: 4;
+}
+
+.chakras circle:nth-child(6) {
+  --n: 5;
+}
+
+.chakras circle:nth-child(7) {
+  --n: 6;
+}
+
+/* La coronilla aparece al final del recorrido */
+.coronilla {
+  stroke: var(--terracota);
+  stroke-width: 2;
+  opacity: clamp(0, var(--progreso, 1) * 6 - 5, 1);
+}

@@ -1,0 +1,40 @@
+<section class="franja">
+  <img class="hoja" src="img/hoja-linea.svg" width="160" height="220" alt="" />
+  <img class="rama" src="img/rama-clara.svg" width="120" height="240" alt="" />
+
+  <div class="contenedor franja-texto">
+    <p class="antetitulo">Blog</p>
+    <h1>Últimas <em class="acento">novedades</em></h1>
+    <p class="franja-intro">
+      Horarios, talleres y todo lo que va pasando en las clases de Yoga en Becedas.
+    </p>
+  </div>
+</section>
+
+<!-- Publicaciones en una línea de tiempo, de la más reciente a la más antigua -->
+<section class="contenedor" aria-label="Publicaciones">
+  <div class="linea">
+    @for (novedad of novedades(); track novedad.id) {
+      <article
+        app-novedad
+        [novedad]="novedad"
+        [id]="novedad.id"
+        [appAparecer]="$index * 120"
+      ></article>
+    } @empty {
+      <p class="vacio">Todavía no hay novedades. ¡Vuelve pronto!</p>
+    }
+  </div>
+</section>
+
+<section class="contenedor">
+  <div class="llamada" appAparecer>
+    <div>
+      <h2>¿Te animas a <em class="acento">probar</em>?</h2>
+      <p>Consulta los horarios y el precio de las clases.</p>
+    </div>
+    <a class="boton boton-oscuro" routerLink="/clases" fragment="horario-y-precio"
+      >Ver las clases <span aria-hidden="true">→</span></a
+    >
+  </div>
+</section>

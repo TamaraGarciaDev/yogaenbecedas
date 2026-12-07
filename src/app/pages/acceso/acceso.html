@@ -1,0 +1,48 @@
+<section class="franja">
+  <img class="hoja" src="img/hoja-linea.svg" width="160" height="220" alt="" />
+  <img class="rama" src="img/rama-clara.svg" width="120" height="240" alt="" />
+
+  <div class="contenedor franja-rejilla">
+    <div class="franja-texto">
+      <p class="antetitulo">Zona privada</p>
+      <h1>Comparte tus <em class="acento">novedades</em></h1>
+      <p class="franja-intro">Inicia sesión para publicar en la web.</p>
+    </div>
+
+    <form class="tarjeta" (submit)="entrar($event)" (input)="error.set(false)">
+      <p>
+        <label for="usuario">Usuario</label>
+        <input
+          id="usuario"
+          name="usuario"
+          type="text"
+          autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+          [attr.aria-invalid]="error()"
+        />
+      </p>
+      <p>
+        <label for="contrasena">Contraseña</label>
+        <input
+          id="contrasena"
+          name="contrasena"
+          type="password"
+          autocomplete="current-password"
+          required
+          [attr.aria-invalid]="error()"
+          aria-describedby="acceso-error"
+        />
+      </p>
+
+      <button type="submit">Entrar <span aria-hidden="true">→</span></button>
+
+      <p class="error" id="acceso-error" aria-live="polite">
+        @if (error()) {
+          <span>Usuario o contraseña incorrectos.</span>
+        }
+      </p>
+    </form>
+  </div>
+</section>

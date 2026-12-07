@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <clipPath id="fondo">
+      <rect width="100" height="100" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#fondo)">
+    <rect width="100" height="100" fill="#fefae0"/>
+
+    <!-- Sol naciente detrás de la cruz -->
+    <circle cx="50" cy="40" r="29" fill="#d4a373"/>
+    <path d="M50 7.500V4M66.500 11.400 69.250 6.700M78.600 23.500 83.300 20.750M83 40H88.500M33.500 11.400 30.750 6.700M21.400 23.500 16.700 20.750M17 40H11.500" fill="none" stroke="#d4a373" stroke-width="3.500" stroke-linecap="round"/>
+
+    <!-- Colina -->
+    <path d="M0 74c18-9 34-11 50-11s32 2 50 11v26H0z" fill="#ccd5ae"/>
+  </g>
+
+  <!-- Cruz de piedra: brazos cortos, disco, cuello, base y pedestal -->
+  <g fill="#3f4a32">
+    <path d="M41 13h18l-3 9H44z"/>
+    <path d="M23 31v18l9-3V34z"/>
+    <path d="M77 31v18l-9-3V34z"/>
+    <circle cx="50" cy="40" r="20.500"/>
+    <path d="M44 58h12v7H44z"/>
+    <path d="M40 65h20l6 19H34z"/>
+    <rect x="27" y="84" width="46" height="7" rx="1.500"/>
+  </g>
+
+  <!-- Radios tallados en el disco -->
+  <path d="M50 29.500V23M55.250 30.900 58.500 25.300M59.100 34.750 64.700 31.500M60.500 40H67M59.100 45.250 64.700 48.500M55.250 49.100 58.500 54.700M50 50.500V57M44.750 49.100 41.500 54.700M40.900 45.250 35.300 48.500M39.500 40H33M40.900 34.750 35.300 31.500M44.750 30.900 41.500 25.300" fill="none" stroke="#fefae0" stroke-width="1.800" stroke-linecap="round"/>
+
+  <!-- Centro del disco -->
+  <circle cx="50" cy="40" r="7.500" fill="#d4a373"/>
+</svg>

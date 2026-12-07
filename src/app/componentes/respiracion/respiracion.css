@@ -1,0 +1,140 @@
+:host {
+  display: block;
+}
+
+.respiracion {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(32px, 6vw, 72px);
+  padding-block: 40px 16px;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+}
+
+p:not(.antetitulo) {
+  max-width: 28rem;
+  margin-block: 12px 0;
+  color: var(--oliva);
+}
+
+/* Círculo: halo, núcleo y las dos palabras superpuestos en la misma celda */
+.circulo {
+  display: grid;
+  place-items: center;
+  width: 210px;
+  aspect-ratio: 1;
+}
+
+.circulo > * {
+  grid-area: 1 / 1;
+}
+
+.halo,
+.nucleo {
+  border-radius: 50%;
+  animation: respiracion-guiada var(--respiracion) ease-in-out infinite;
+}
+
+.halo {
+  width: 100%;
+  height: 100%;
+  background: var(--salvia-claro);
+  box-shadow: 0 0 0 10px rgb(204 213 174 / 35%);
+}
+
+.nucleo {
+  width: 64%;
+  height: 64%;
+  background: radial-gradient(circle at 35% 35%, var(--arena), var(--terracota));
+  /* El núcleo va un pelín por detrás del halo, como el aire que llena el cuerpo */
+  animation-delay: 0.15s;
+}
+
+.texto {
+  position: relative;
+  color: var(--oliva-oscuro);
+  font-family: var(--fuente-acento);
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.inspira {
+  animation: texto-inspira var(--respiracion) ease-in-out infinite;
+}
+
+.espira {
+  animation: texto-espira var(--respiracion) ease-in-out infinite;
+}
+
+/* 0–45 %: inspirar · 45–55 %: pausa · 55–100 %: espirar */
+@keyframes respiracion-guiada {
+  0%,
+  100% {
+    transform: scale(0.68);
+  }
+  45%,
+  55% {
+    transform: scale(1);
+  }
+}
+
+@keyframes texto-inspira {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  50%,
+  92% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes texto-espira {
+  0%,
+  46% {
+    opacity: 0;
+  }
+  56%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .respiracion {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .circulo {
+    width: 170px;
+  }
+}
+
+/* Con movimiento reducido el círculo se queda quieto y muestra las dos palabras */
+@media (prefers-reduced-motion: reduce) {
+  .halo,
+  .nucleo,
+  .texto {
+    animation: none !important;
+  }
+
+  .inspira {
+    translate: 0 -0.6em;
+  }
+
+  .espira {
+    opacity: 1;
+    translate: 0 0.6em;
+  }
+}

@@ -1,0 +1,218 @@
+header {
+  background: var(--crema);
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 12px;
+}
+
+.marca {
+  color: var(--oliva-oscuro);
+  text-decoration: none;
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  position: relative;
+  display: block;
+  padding-block: 6px;
+  border-bottom: 2px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.4s var(--suave);
+}
+
+nav a:hover {
+  color: var(--terracota-oscuro);
+}
+
+/* Línea que crece desde el centro al pasar por encima */
+nav a::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--terracota);
+  transform: scaleX(0);
+  transition: transform 0.5s var(--suave);
+}
+
+nav a:hover::after {
+  transform: scaleX(1);
+}
+
+nav a.activo {
+  border-bottom-color: var(--terracota);
+  color: var(--terracota-oscuro);
+}
+
+/* Botón de menú: solo se muestra en pantallas estrechas */
+.hamburguesa {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hamburguesa span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--oliva-oscuro);
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
+}
+
+/* Las tres rayas se convierten en una X al abrir */
+.hamburguesa[aria-expanded='true'] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburguesa[aria-expanded='true'] span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburguesa[aria-expanded='true'] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* En pantallas estrechas el menú se pliega tras el botón y desaparece "Comienza hoy" */
+@media (max-width: 860px) {
+  .hamburguesa {
+    display: flex;
+  }
+
+  .barra > .boton {
+    display: none;
+  }
+
+  nav {
+    display: none;
+    width: 100%;
+  }
+
+  nav.abierto {
+    display: block;
+    animation: desplegar 0.45s var(--suave);
+  }
+
+  nav a::after {
+    display: none;
+  }
+
+  ul {
+    flex-direction: column;
+    gap: 0;
+    padding-bottom: 8px;
+  }
+
+  nav a {
+    padding-block: 12px;
+    border-bottom: 1px solid var(--salvia);
+  }
+
+  nav a.activo {
+    border-bottom-color: var(--salvia);
+  }
+}
+
+/* ---------- Sesión iniciada: foto pequeña y botón de salir ---------- */
+
+.sesion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sesion img {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--terracota);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  box-shadow: 0 0 0 3px var(--salvia-claro);
+  animation: aparecer-sesion 0.8s var(--suave) backwards;
+}
+
+.salir {
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--oliva);
+  font: 600 0.85rem var(--fuente-texto);
+  text-decoration: underline;
+  text-decoration-color: var(--salvia);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.4s var(--suave);
+}
+
+.salir:hover {
+  color: var(--terracota-oscuro);
+}
+
+/* Enlace de la zona privada: se distingue con un punto de color */
+nav a.privado::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 8px 1px 0;
+  border-radius: 50%;
+  background: var(--terracota);
+}
+
+@keyframes aparecer-sesion {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@media (max-width: 860px) {
+  /* En móvil la foto va junto al botón del menú, y el menú desplegado debajo de los dos */
+  .sesion {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .hamburguesa {
+    order: 2;
+  }
+
+  nav {
+    order: 3;
+  }
+
+  .sesion img {
+    width: 34px;
+    height: 34px;
+  }
+}

@@ -1,0 +1,91 @@
+<section class="resenas" aria-roledescription="carrusel" aria-label="Opiniones de alumnas">
+  <img class="hoja" src="img/hoja-linea.svg" width="160" height="220" alt="" />
+
+  <div
+    class="contenedor rejilla"
+    appAparecer
+    (pointerenter)="pausada.set(true)"
+    (pointerleave)="pausada.set(false)"
+  >
+    <span class="comillas" aria-hidden="true">“</span>
+
+    <div class="carrusel">
+      <!-- Cada reseña ocupa todo el ancho; el navegador se encarga del deslizamiento -->
+      <div
+        #pista
+        class="pista"
+        tabindex="0"
+        aria-label="Reseñas: usa las flechas del teclado para pasar de una a otra"
+        (scroll)="alDesplazar()"
+        (keydown.arrowleft)="$event.preventDefault(); ir(actual() - 1)"
+        (keydown.arrowright)="$event.preventDefault(); ir(actual() + 1)"
+      >
+        @for (resena of resenas; track resena.nombre) {
+          <figure
+            class="diapositiva"
+            role="group"
+            aria-roledescription="reseña"
+            [attr.aria-label]="$index + 1 + ' de ' + resenas.length"
+            [attr.aria-hidden]="$index !== actual()"
+          >
+            <blockquote>{{ resena.texto }}</blockquote>
+            <figcaption>{{ resena.nombre }}</figcaption>
+          </figure>
+        }
+      </div>
+
+      <div class="controles">
+        <button class="flecha" type="button" aria-label="Reseña anterior" (click)="ir(actual() - 1)">
+          <span aria-hidden="true">←</span>
+        </button>
+
+        <div class="puntos">
+          @for (resena of resenas; track resena.nombre) {
+            <button
+              class="punto"
+              type="button"
+              [class.activo]="$index === actual()"
+              [attr.aria-label]="'Reseña de ' + resena.nombre"
+              [attr.aria-current]="$index === actual() ? 'true' : null"
+              (click)="ir($index)"
+            ></button>
+          }
+        </div>
+
+        <button
+          class="flecha"
+          type="button"
+          aria-label="Reseña siguiente"
+          (click)="ir(actual() + 1)"
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <button
+          class="flecha pausa"
+          type="button"
+          [attr.aria-label]="detenida() ? 'Reanudar el paso automático' : 'Pausar el paso automático'"
+          [attr.aria-pressed]="detenida()"
+          (click)="detenida.set(!detenida())"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            @if (detenida()) {
+              <path d="M9 7v10l8-5z" />
+            } @else {
+              <path d="M9 7v10M15 7v10" />
+            }
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <img
+      class="foto"
+      src="img/piedras.jpg"
+      width="236"
+      height="160"
+      loading="lazy"
+      alt="Piedras apiladas sobre una mesa de madera"
+    />
+  </div>
+</section>

@@ -1,0 +1,193 @@
+<section class="hero">
+  <div class="hero-foto">
+    <img
+      src="img/hero-cruz.jpg"
+      width="1095"
+      height="698"
+      alt="Cruz de piedra sobre un muro, con un prado y árboles al fondo"
+    />
+  </div>
+  <span class="hero-sol" appScroll></span>
+  <span class="hero-esquina" appScroll></span>
+  <img class="hero-rama" src="img/rama.svg" width="120" height="240" alt="" />
+  <img class="hero-hoja" src="img/hoja-linea-clara.svg" width="160" height="220" alt="" />
+
+  <div class="contenedor hero-contenido">
+    <p class="antetitulo">Cuerpo · Mente · Equilibrio</p>
+    <h1>Yoga para una vida más <em class="acento">plena</em></h1>
+    <p class="hero-texto">
+      Conecta contigo, respira, encuentra tu equilibrio. El yoga te ayuda a mejorar tu bienestar
+      físico, mental y emocional.
+    </p>
+    <a class="boton" routerLink="/clases"
+      >Descubre nuestras clases <span aria-hidden="true">→</span></a
+    >
+  </div>
+</section>
+
+<section class="contenedor beneficios" aria-label="Beneficios del yoga">
+  <article appAparecer>
+    <span class="icono">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M7 25C4 14 12 6 26 5c1 14-7 22-19 20z" />
+        <path d="M7 25 19 12" />
+      </svg>
+    </span>
+    <h2>Reduce el estrés</h2>
+    <p>Calma tu mente y mejora tu estado de ánimo.</p>
+  </article>
+
+  <article appAparecer="120">
+    <span class="icono icono-arena">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 5c3.500 4 5 8 5 11.500S19 23 16 25c-3-2-5-5-5-8.500S12.500 9 16 5z" />
+        <path d="M11 11c-2.500-1.200-5-1.500-6.500-1.200.5 6 4 12 11.500 15.200" />
+        <path d="M21 11c2.500-1.200 5-1.500 6.500-1.200-.5 6-4 12-11.500 15.200" />
+      </svg>
+    </span>
+    <h2>Mejora tu flexibilidad</h2>
+    <p>Gana movilidad y cuida tu cuerpo.</p>
+  </article>
+
+  <article appAparecer="240">
+    <span class="icono">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path
+          d="M16 27C8 21 4 16.500 4 11.500 4 8 6.700 5.500 10 5.500c2.500 0 4.700 1.300 6 3.500 1.300-2.200 3.500-3.500 6-3.500 3.300 0 6 2.500 6 6 0 5-4 9.500-12 15.500z"
+        />
+      </svg>
+    </span>
+    <h2>Aumenta tu energía</h2>
+    <p>Siéntete más fuerte y equilibrado/a.</p>
+  </article>
+
+  <article appAparecer="360">
+    <span class="icono icono-arena">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="6" />
+        <path
+          d="M16 3v4M16 25v4M3 16h4M25 16h4M6.800 6.800l2.800 2.800M22.400 22.400l2.800 2.800M6.800 25.200l2.800-2.800M22.400 9.600l2.800-2.800"
+        />
+      </svg>
+    </span>
+    <h2>Conecta contigo</h2>
+    <p>Vive el presente y cultiva tu bienestar interior.</p>
+  </article>
+</section>
+
+<section class="sobre-mi">
+  <img class="sobre-mi-hoja" src="img/hoja-linea.svg" width="160" height="220" alt="" />
+
+  <div class="contenedor sobre-mi-rejilla">
+    <div class="sobre-mi-foto" appAparecer appScroll>
+      <img
+        src="img/sobre-mi.jpg"
+        width="486"
+        height="372"
+        loading="lazy"
+        alt="Esterilla enrollada y bloque de corcho en una sala con plantas"
+      />
+    </div>
+
+    <div appAparecer="150">
+      <p class="antetitulo">Sobre mí</p>
+      <h2>Yoga más que una práctica, es un <em class="acento">estilo de vida</em></h2>
+      <p>
+        Mi propósito es acompañarte en tu camino hacia el bienestar, a través de la práctica del
+        yoga, la respiración consciente y la conexión con tu cuerpo.
+      </p>
+      <a class="boton" routerLink="/sobre-mi"
+        >Conoce más sobre mí <span aria-hidden="true">→</span></a
+      >
+    </div>
+  </div>
+</section>
+
+<section class="contenedor seccion">
+  <div class="kundalini-cabecera" appAparecer>
+    <div>
+      <p class="antetitulo">Las clases</p>
+      <h2>Kundalini yoga, el <em class="acento">yoga de la conciencia</em></h2>
+      <p class="seccion-texto">
+        Una disciplina física, mental y espiritual cuyo propósito es despertar la energía Kundalini,
+        representada como una serpiente enroscada en la base de la columna vertebral, y hacerla
+        ascender a través de los chakras.
+      </p>
+    </div>
+    <app-serpiente />
+  </div>
+
+  <div class="paneles">
+    <article class="panel" appAparecer>
+      <h3>Cómo es la práctica</h3>
+      <dl>
+        <dt>Kriyas</dt>
+        <dd>
+          Conjuntos de ejercicios dinámicos y repetitivos que combinan posturas (asanas),
+          respiración (pranayama) y movimientos específicos.
+        </dd>
+        <dt>Pranayama y mantras</dt>
+        <dd>
+          Respiración consciente y cantos de mantras, como el Adi Mantra al inicio o «Sat Nam», para
+          enfocar la mente y elevar la vibración energética.
+        </dd>
+      </dl>
+    </article>
+
+    <article class="panel panel-arena" appAparecer="150">
+      <h3>Beneficios</h3>
+      <dl>
+        <dt>Fortalecimiento físico y glandular</dt>
+        <dd>
+          Estimula el sistema nervioso, equilibra el sistema glandular y aumenta la capacidad
+          pulmonar.
+        </dd>
+        <dt>Resiliencia y manejo del estrés</dt>
+        <dd>
+          Ayuda a calmar la mente, disolver bloqueos emocionales y potenciar la fuerza de voluntad y
+          la claridad mental.
+        </dd>
+      </dl>
+    </article>
+  </div>
+
+  <a class="boton kundalini-enlace" routerLink="/clases" fragment="horario-y-precio"
+    >Ver horarios y precios <span aria-hidden="true">→</span></a
+  >
+</section>
+
+<section class="contenedor seccion novedades">
+  <h2 appAparecer>Últimas novedades</h2>
+
+  <ul class="tarjetas">
+    @for (novedad of ultimasNovedades(); track novedad.id) {
+      <li [appAparecer]="$index * 120">
+        <article class="tarjeta">
+          <a routerLink="/novedades" [fragment]="novedad.id">
+            <h3>{{ novedad.titulo }}</h3>
+          </a>
+          <time [attr.datetime]="novedad.fecha">{{ novedad.fecha | date: 'd/M/yyyy' }}</time>
+          @if (novedad.subtitulo) {
+            <p>{{ novedad.subtitulo }}</p>
+          }
+        </article>
+      </li>
+    }
+  </ul>
+
+  <a class="ver-todas" routerLink="/novedades">Ver todas las novedades</a>
+</section>
+
+<app-resenas />
+
+<section class="contenedor">
+  <div class="llamada" appAparecer>
+    <div>
+      <h2>Tu momento es <em class="acento">ahora</em></h2>
+      <p>Da el primer paso hacia una vida más consciente y equilibrada.</p>
+    </div>
+    <a class="boton boton-oscuro" routerLink="/contacto"
+      >Empieza hoy <span aria-hidden="true">→</span></a
+    >
+  </div>
+</section>

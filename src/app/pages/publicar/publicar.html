@@ -1,0 +1,106 @@
+<section class="franja">
+  <img class="hoja" src="img/hoja-linea.svg" width="160" height="220" alt="" />
+
+  <div class="contenedor franja-texto">
+    <p class="antetitulo">Zona privada</p>
+    <h1>Añadir <em class="acento">novedad</em></h1>
+    <p class="franja-intro">
+      Lo que publiques aquí aparecerá en la sección de Novedades y en la página de inicio.
+    </p>
+  </div>
+</section>
+
+<section class="contenedor editor" aria-label="Nueva novedad">
+  <form
+    #formulario
+    class="formulario"
+    (submit)="publicar($event)"
+    (input)="leerCampos(formulario)"
+    (reset)="alVaciar()"
+  >
+    <div class="fila">
+      <p>
+        <label for="fecha">Fecha</label>
+        <input id="fecha" name="fecha" type="date" [attr.value]="hoy" required />
+      </p>
+      <p>
+        <label for="titulo">Título</label>
+        <input id="titulo" name="titulo" type="text" maxlength="120" required />
+      </p>
+    </div>
+
+    <p>
+      <label for="subtitulo">Subtítulo <span class="opcional">(opcional)</span></label>
+      <input id="subtitulo" name="subtitulo" type="text" maxlength="200" />
+    </p>
+
+    <p>
+      <label for="contenido">Contenido</label>
+      <textarea id="contenido" name="contenido" rows="8" maxlength="5000" required></textarea>
+    </p>
+
+    <div class="imagen">
+      <label for="imagen">Imagen <span class="opcional">(opcional)</span></label>
+      <input
+        #campoImagen
+        id="imagen"
+        name="imagen"
+        type="file"
+        accept="image/*"
+        (change)="elegirImagen(campoImagen)"
+      />
+      @if (procesandoImagen()) {
+        <p class="nota">Preparando la imagen…</p>
+      } @else if (imagen()) {
+        <button class="quitar" type="button" (click)="quitarImagen(campoImagen)">
+          Quitar imagen
+        </button>
+      } @else {
+        <p class="nota">Se mostrará pequeña, como las fotos de la página de Clases.</p>
+      }
+    </div>
+
+    <div class="botones">
+      <button type="submit" [disabled]="procesandoImagen()">
+        Publicar <span aria-hidden="true">→</span>
+      </button>
+      <button class="secundario" type="reset">Limpiar</button>
+    </div>
+
+    <p class="aviso" aria-live="polite">
+      @switch (estado()?.tipo) {
+        @case ('publicada') {
+          <span class="ok"
+            >¡Publicada! Ya puedes verla en
+            <a routerLink="/novedades" [fragment]="$any(estado()).id">Novedades</a>.</span
+          >
+        }
+        @case ('error') {
+          <span class="mal">{{ $any(estado()).texto }}</span>
+        }
+      }
+    </p>
+  </form>
+
+  <aside class="vista-previa" aria-label="Vista previa">
+    <p class="antetitulo">Vista previa</p>
+    <article app-novedad [novedad]="vistaPrevia()"></article>
+  </aside>
+</section>
+
+@if (publicadas().length) {
+  <section class="contenedor publicadas" aria-labelledby="publicadas-titulo">
+    <h2 id="publicadas-titulo">Publicadas desde aquí</h2>
+    <ul>
+      @for (novedad of publicadas(); track novedad.id) {
+        <li>
+          <time [attr.datetime]="novedad.fecha">{{ novedad.fecha | date: 'd/M/yyyy' }}</time>
+          <a class="titulo" routerLink="/novedades" [fragment]="novedad.id">{{
+            novedad.titulo
+          }}</a>
+          <button class="eliminar" type="button" (click)="eliminar(novedad)">Eliminar</button>
+        </li>
+      }
+    </ul>
+  </section>
+}

@@ -1,0 +1,96 @@
+/* :host(article) para ganar a los estilos genéricos de ".pagina article" de src/styles.css */
+:host(article) {
+  position: relative;
+  display: grid;
+  gap: 20px 32px;
+  margin-top: 24px;
+  padding: 22px 28px 26px;
+  border-radius: 20px;
+  background: var(--crema);
+  box-shadow: 0 8px 24px rgb(63 74 50 / 7%);
+}
+
+/* Con imagen: texto a la izquierda y la foto pequeña a la derecha, como en Clases */
+:host(.con-imagen) {
+  grid-template-columns: minmax(0, 1fr) 200px;
+  align-items: center;
+}
+
+.texto {
+  min-width: 0;
+}
+
+.fecha {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--salvia-claro);
+  color: var(--oliva-oscuro);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+h2 {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.subtitulo {
+  margin-block: 8px 0;
+  font-family: var(--fuente-titulos);
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+/* Respeta los saltos de línea que se escriban en el formulario */
+.contenido {
+  margin-block: 10px 0;
+  color: var(--oliva);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Foto con forma orgánica y círculo de color detrás, como en el resto de la web */
+figure {
+  position: relative;
+  margin: 8px 8px 0 0;
+}
+
+figure::before {
+  content: '';
+  position: absolute;
+  top: -8%;
+  right: -6%;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--salvia);
+  animation: flotar 10s ease-in-out infinite;
+}
+
+img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 58% 42% 46% 54% / 52% 48% 56% 44%;
+  animation: forma-organica 16s ease-in-out infinite;
+}
+
+@media (max-width: 600px) {
+  :host(article) {
+    padding: 18px 20px 22px;
+  }
+
+  :host(.con-imagen) {
+    grid-template-columns: 1fr;
+  }
+
+  /* En móvil la foto va arriba, pequeña y centrada */
+  figure {
+    order: -1;
+    width: min(100%, 180px);
+    margin: 4px auto 0;
+  }
+}

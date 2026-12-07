@@ -1,0 +1,162 @@
+<!-- Cabecera: presentación a la izquierda y lo práctico (horario, lugar y precio) a la derecha -->
+<section class="cabecera">
+  <img class="hoja" src="img/hoja-linea.svg" width="160" height="220" alt="" />
+
+  <div class="contenedor cabecera-rejilla">
+    <div class="cabecera-texto">
+      <p class="antetitulo">Kundalini yoga</p>
+      <h1>Así son <em class="acento">las clases</em></h1>
+      <!-- Texto de ejemplo: sustituir por la introducción real -->
+      <p class="intro">
+        Respiración, movimiento, mantras y meditación en una misma práctica. Un rato para ti, para
+        cuidar el cuerpo y aquietar la mente.
+      </p>
+      <a class="boton" routerLink="/contacto"
+        >Quiero apuntarme <span aria-hidden="true">→</span></a
+      >
+    </div>
+
+    <aside class="ficha" id="horario-y-precio" aria-label="Horario, lugar y precio">
+      <dl>
+        <div class="dato">
+          <dt>
+            <span class="icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 7.5V12l3 2" />
+              </svg>
+            </span>
+            Horario
+          </dt>
+          <dd>
+            <span class="dias"><span>Martes</span><span>Jueves</span></span>
+            <time datetime="20:00">20:00</time> – <time datetime="21:00">21:00 h</time>
+          </dd>
+        </div>
+
+        <div class="dato">
+          <dt>
+            <span class="icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" />
+                <circle cx="12" cy="10" r="2.3" />
+              </svg>
+            </span>
+            Dónde
+          </dt>
+          <dd>
+            <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Ayuntamiento%20de%20Becedas%2C%20%C3%81vila" target="_blank" rel="noopener" aria-label="Sala del Ayuntamiento de Becedas: ver en Google Maps (se abre en otra pestaña)">Sala del Ayuntamiento de Becedas</a>, adaptada para la práctica.
+          </dd>
+        </div>
+
+        <div class="dato">
+          <dt>
+            <span class="icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M15 8.8a3.600 3.600 0 1 0 0 6.400M7.800 11h5.200M7.800 13.200h5.200" />
+              </svg>
+            </span>
+            Precio
+          </dt>
+          <dd class="precio"><strong><span [appContar]="20">20</span> €</strong> al mes</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- Textos de ejemplo: sustituir por la descripción real de cada momento de la clase -->
+<section class="contenedor recorrido" aria-labelledby="recorrido-titulo">
+  <div class="recorrido-cabecera" appAparecer>
+    <p class="antetitulo">Paso a paso</p>
+    <h2 id="recorrido-titulo">Cómo es <em class="acento">una clase</em></h2>
+  </div>
+
+  <ol class="pasos">
+    <li appAparecer>
+      <figure>
+        <img
+          src="img/clase1.jpeg"
+          width="2048"
+          height="1318"
+          loading="lazy"
+          alt="Grupo arrodillado sobre las esterillas con los brazos estirados hacia arriba"
+        />
+        <span class="numero" aria-hidden="true">1</span>
+      </figure>
+      <h3>Despierta tu energía</h3>
+      <p>
+        Empezamos con respiración consciente y estiramientos suaves para llegar al cuerpo y dejar
+        atrás las prisas del día.
+      </p>
+    </li>
+
+    <li appAparecer="120">
+      <figure>
+        <img
+          class="vertical"
+          src="img/clase2.jpeg"
+          width="1536"
+          height="2048"
+          loading="lazy"
+          alt="Alumnas tumbadas haciendo la postura de la vela con las piernas hacia arriba"
+        />
+        <span class="numero" aria-hidden="true">2</span>
+      </figure>
+      <h3>Fortalece cuerpo y mente</h3>
+      <p>
+        Posturas y kriyas que trabajan la fuerza, la flexibilidad y la concentración, siempre
+        respetando el ritmo de cada persona.
+      </p>
+    </li>
+
+    <li appAparecer="240">
+      <figure>
+        <img
+          src="img/clase3.jpeg"
+          width="2048"
+          height="1536"
+          loading="lazy"
+          alt="Dos alumnas arrodilladas con los brazos en alto y los ojos cerrados"
+        />
+        <span class="numero" aria-hidden="true">3</span>
+      </figure>
+      <h3>Respira y relájate</h3>
+      <p>
+        Pranayama y meditación para calmar la mente, soltar tensiones y regalarte un momento de
+        calma.
+      </p>
+    </li>
+
+    <li appAparecer="360">
+      <figure>
+        <img
+          src="img/clase4.jpeg"
+          width="2048"
+          height="1536"
+          loading="lazy"
+          alt="Grupo de pie con las piernas abiertas y los brazos extendidos al frente"
+        />
+        <span class="numero" aria-hidden="true">4</span>
+      </figure>
+      <h3>Comparte la práctica</h3>
+      <p>
+        Un grupo cercano donde practicar juntos, sin exigencias y a tu propio ritmo. Solo necesitas
+        ropa cómoda y ganas de probar.
+      </p>
+    </li>
+  </ol>
+</section>
+
+<section class="contenedor">
+  <div class="llamada" appAparecer>
+    <div>
+      <h2>¿Te animas a <em class="acento">probar</em>?</h2>
+      <p>Escríbeme si tienes cualquier duda o quieres apuntarte.</p>
+    </div>
+    <a class="boton boton-oscuro" routerLink="/contacto"
+      >Escríbeme <span aria-hidden="true">→</span></a
+    >
+  </div>
+</section>

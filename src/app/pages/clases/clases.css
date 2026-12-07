@@ -1,0 +1,233 @@
+/* La franja verde empieza justo bajo la cabecera de la web, como el hero de inicio */
+:host(.pagina) {
+  padding-top: 0;
+}
+
+/* ---------- Cabecera: presentación + ficha con horario, lugar y precio ---------- */
+
+.cabecera {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(40px, 7vw, 72px);
+  background: var(--salvia-claro);
+}
+
+.cabecera-rejilla {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 72px);
+}
+
+.intro {
+  max-width: 30rem;
+  margin-block: 16px 28px;
+  font-size: 1.1rem;
+}
+
+.hoja {
+  position: absolute;
+  left: -30px;
+  bottom: -12px;
+  height: 60%;
+  width: auto;
+  opacity: 0.5;
+}
+
+/* La tarjeta .ficha (fondo, datos e iconos) está en src/styles.css: se usa también en Contacto */
+.ficha {
+  /* Deja aire arriba al llegar desde el enlace /clases#horario-y-precio */
+  scroll-margin-top: 24px;
+}
+
+.dias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.dias span {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--salvia-claro);
+  font-weight: 700;
+}
+
+.precio strong {
+  margin-right: 4px;
+  color: var(--terracota-oscuro);
+  font-family: var(--fuente-titulos);
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* ---------- Cómo es una clase: cuatro pasos en fila ---------- */
+
+/* El margen superior lo pone .pagina (section + section) */
+.recorrido {
+  padding-block: 8px 24px;
+}
+
+.recorrido-cabecera {
+  text-align: center;
+}
+
+.recorrido h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+}
+
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 28px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pasos li {
+  text-align: center;
+}
+
+figure {
+  position: relative;
+  margin: 0 0 32px;
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 58% 42% 46% 54% / 52% 48% 56% 44%;
+}
+
+/* La foto vertical se recorta por arriba para que se vean las piernas en alto */
+img.vertical {
+  object-position: 50% 30%;
+}
+
+/* Número del paso, apoyado en el borde inferior de la foto */
+.numero {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  border: 4px solid var(--crema);
+  border-radius: 50%;
+  background: var(--terracota);
+  color: var(--oliva-oscuro);
+  font-family: var(--fuente-acento);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pasos li:nth-child(even) .numero {
+  background: var(--salvia);
+}
+
+.pasos h3 {
+  font-size: 1.25rem;
+}
+
+.pasos p {
+  max-width: 18rem;
+  margin: 8px auto 0;
+  color: var(--oliva);
+}
+
+/* ---------- Pantallas medianas y móviles ---------- */
+
+@media (max-width: 960px) {
+  .pasos {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 640px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .cabecera-rejilla {
+    grid-template-columns: 1fr;
+  }
+
+  .cabecera-texto {
+    text-align: center;
+  }
+
+  .intro {
+    margin-inline: auto;
+  }
+
+  .hoja {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .pasos {
+    grid-template-columns: 1fr;
+  }
+
+  figure {
+    width: min(100%, 240px);
+    margin-inline: auto;
+  }
+}
+
+/* ---------- Animaciones (los keyframes están en src/animaciones.css) ---------- */
+
+/* Al cargar, el texto y la ficha aparecen poco a poco */
+.cabecera-texto > *,
+.ficha {
+  animation: entrar 1.1s var(--suave) backwards;
+}
+
+.cabecera-texto > :nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.cabecera-texto > :nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.cabecera-texto > :nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+.ficha {
+  animation-delay: 0.35s;
+}
+
+.hoja {
+  transform-origin: bottom left;
+  animation: mecer 8s ease-in-out infinite;
+}
+
+/* Fotos que cambian de forma muy despacio, cada una a su ritmo */
+figure img {
+  animation: forma-organica 16s ease-in-out infinite;
+}
+
+.pasos li:nth-child(even) img {
+  animation-duration: 19s;
+  animation-direction: reverse;
+}
+
+/* El número del paso se eleva al pasar por encima */
+.numero {
+  transition: transform 0.5s var(--suave);
+}
+
+.pasos li:hover .numero {
+  transform: translateY(-4px);
+}

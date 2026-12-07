@@ -1,0 +1,63 @@
+<header>
+  <div class="contenedor barra">
+    <!-- No es un enlace: solo el dibujo de la silueta abre, sin avisar, el acceso privado -->
+    <div class="marca"><app-logo animado (siluetaPulsada)="abrirAcceso()" /></div>
+
+    <button
+      class="hamburguesa"
+      type="button"
+      aria-controls="menu-principal"
+      [attr.aria-expanded]="menuAbierto()"
+      [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'"
+      (click)="menuAbierto.set(!menuAbierto())"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="menu-principal" [class.abierto]="menuAbierto()">
+      <ul>
+        @for (enlace of enlaces; track enlace.ruta) {
+          <li>
+            <a
+              [routerLink]="enlace.ruta"
+              routerLinkActive="activo"
+              [routerLinkActiveOptions]="{ exact: true }"
+              (click)="menuAbierto.set(false)"
+              >{{ enlace.texto }}</a
+            >
+          </li>
+        }
+        <!-- Solo con la sesión iniciada -->
+        @if (sesion.activa()) {
+          <li>
+            <a
+              class="privado"
+              routerLink="/publicar"
+              routerLinkActive="activo"
+              (click)="menuAbierto.set(false)"
+              >Añadir novedad</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <!-- Foto pequeña para saber que la sesión está iniciada -->
+    @if (sesion.activa()) {
+      <div class="sesion">
+        <img
+          src="img/shat-kirpal.jpeg"
+          width="40"
+          height="40"
+          [alt]="'Sesión iniciada como ' + sesion.usuario()"
+          [title]="'Sesión iniciada como ' + sesion.usuario()"
+        />
+        <button class="salir" type="button" (click)="salir()">Salir</button>
+      </div>
+    } @else {
+      <a class="boton" routerLink="/contacto">Comienza hoy</a>
+    }
+  </div>
+</header>

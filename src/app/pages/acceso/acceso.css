@@ -1,0 +1,119 @@
+/* La franja verde ocupa toda la página, de la cabecera al pie */
+:host(.pagina) {
+  padding-block: 0;
+}
+
+/* La franja (.franja) está en src/styles.css */
+.franja {
+  display: flex;
+  align-items: center;
+  min-height: 70vh;
+}
+
+.hoja {
+  position: absolute;
+  left: -30px;
+  bottom: -12px;
+  height: 50%;
+  width: auto;
+  opacity: 0.5;
+}
+
+.rama {
+  position: absolute;
+  top: 0;
+  right: 24px;
+  height: 45%;
+  width: auto;
+}
+
+/* Tarjeta del formulario, con la misma estética que la ficha de Clases y Contacto */
+.tarjeta {
+  width: min(100%, 400px);
+  justify-self: center;
+  padding: 28px 32px 20px;
+  border-radius: 24px;
+  background: var(--crema);
+  box-shadow: 0 14px 36px rgb(63 74 50 / 10%);
+}
+
+.tarjeta p {
+  margin-block: 0 16px;
+}
+
+label {
+  display: block;
+}
+
+:host input {
+  max-width: none;
+  margin-top: 6px;
+}
+
+:host input[aria-invalid='true'] {
+  border-color: var(--terracota-oscuro);
+}
+
+button {
+  width: 100%;
+  justify-content: center;
+}
+
+button span {
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform 0.4s var(--suave);
+}
+
+button:hover span {
+  transform: translateX(4px);
+}
+
+.error {
+  min-height: 1.6em;
+  margin-block: 12px 0;
+  color: var(--terracota-oscuro);
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .hoja,
+  .rama {
+    display: none;
+  }
+}
+
+/* ---------- Animaciones (los keyframes están en src/animaciones.css) ---------- */
+
+.franja-texto > *,
+.tarjeta {
+  animation: entrar 1.1s var(--suave) backwards;
+}
+
+.franja-texto > :nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.franja-texto > :nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.tarjeta {
+  animation-delay: 0.35s;
+}
+
+.hoja {
+  transform-origin: bottom left;
+  animation: mecer 8s ease-in-out infinite;
+}
+
+.rama {
+  transform-origin: top center;
+  animation: mecer 10s ease-in-out infinite reverse;
+}
+
+.error span {
+  display: inline-block;
+  animation: entrar 0.6s var(--suave) backwards;
+}

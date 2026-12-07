@@ -1,0 +1,108 @@
+<!-- Cabecera: saludo a la izquierda y datos de contacto a la derecha -->
+<section class="franja">
+  <img class="hoja" src="img/hoja-linea.svg" width="160" height="220" alt="" />
+  <img class="rama" src="img/rama-clara.svg" width="120" height="240" alt="" />
+
+  <div class="contenedor franja-rejilla">
+    <div class="franja-texto">
+      <p class="antetitulo">Contacto</p>
+      <h1>Escríbeme, <em class="acento">hablamos</em></h1>
+      <p class="franja-intro">¿Tienes alguna duda? Escríbeme, será un placer ayudarte.</p>
+    </div>
+
+    <aside class="ficha" aria-label="Datos de contacto">
+      <dl>
+        <div class="dato">
+          <dt>
+            <span class="icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.500 16.500 0 0 1 4.500 5.700 2 2 0 0 1 6.500 3.500z"
+                />
+              </svg>
+            </span>
+            Teléfono
+          </dt>
+          <dd><a href="tel:+34635968399">635 968 399</a></dd>
+        </div>
+
+        <div class="dato">
+          <dt>
+            <span class="icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3.500" y="5.500" width="17" height="13" rx="2.500" />
+                <path d="m4.500 7 7.500 6 7.500-6" />
+              </svg>
+            </span>
+            Email
+          </dt>
+          <dd><a href="mailto:yogaenbecedas&#64;gmail.com">yogaenbecedas&#64;gmail.com</a></dd>
+        </div>
+
+        <div class="dato">
+          <dt>
+            <span class="icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" />
+                <circle cx="12" cy="10" r="2.3" />
+              </svg>
+            </span>
+            Dónde
+          </dt>
+          <dd>
+            <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Ayuntamiento%20de%20Becedas%2C%20%C3%81vila" target="_blank" rel="noopener" aria-label="Becedas (Ávila): ver el Ayuntamiento en Google Maps (se abre en otra pestaña)">Becedas (Ávila)</a>
+          </dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- Formulario con una foto del pueblo al lado -->
+<section class="contenedor escribeme" aria-labelledby="escribeme-titulo">
+  <figure class="foto" appAparecer>
+    <img
+      src="img/cruz.jpg"
+      width="2000"
+      height="1125"
+      loading="lazy"
+      alt="Cruz de piedra sobre un muro con jardineras de flores naranjas, y un prado con árboles al fondo"
+    />
+  </figure>
+
+  <div class="formulario" appAparecer="150">
+    <h2 id="escribeme-titulo">Déjame un <em class="acento">mensaje</em></h2>
+    <p class="formulario-intro">
+      Al enviarlo se abrirá Gmail con el mensaje ya preparado, listo para que lo envíes.
+    </p>
+
+    <form (submit)="enviar($event)" (reset)="correoAbierto.set(false)">
+      <div class="campos">
+        <p>
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" required />
+        </p>
+        <p>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </p>
+      </div>
+      <p>
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="5" maxlength="1500" required></textarea>
+      </p>
+      <div class="botones">
+        <button type="submit">Enviar con Gmail <span aria-hidden="true">→</span></button>
+        <button class="secundario" type="reset">Limpiar</button>
+      </div>
+      <p class="aviso" aria-live="polite">
+        @if (correoAbierto()) {
+          <span class="aviso-texto"
+            >Tu mensaje está listo en Gmail: revísalo y pulsa enviar en la pestaña que se ha
+            abierto.</span
+          >
+        }
+      </p>
+    </form>
+  </div>
+</section>

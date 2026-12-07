@@ -1,0 +1,16 @@
+<div class="texto">
+  <time class="fecha" [attr.datetime]="novedad().fecha">{{
+    novedad().fecha | date: 'd/M/yyyy'
+  }}</time>
+  <h2>{{ novedad().titulo }}</h2>
+  @if (novedad().subtitulo) {
+    <p class="subtitulo">{{ novedad().subtitulo }}</p>
+  }
+  <p class="contenido">{{ novedad().contenido }}</p>
+</div>
+
+@if (novedad().imagen; as imagen) {
+  <figure>
+    <img [src]="imagen" [alt]="novedad().titulo" loading="lazy" />
+  </figure>
+}

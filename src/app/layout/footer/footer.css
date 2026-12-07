@@ -1,0 +1,76 @@
+footer {
+  padding-block: 28px 16px;
+  background: var(--oliva-oscuro);
+  color: var(--crema);
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.marca {
+  text-decoration: none;
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.4s var(--suave);
+}
+
+nav a:hover {
+  color: var(--terracota);
+}
+
+.redes {
+  gap: 14px;
+}
+
+.redes a {
+  display: block;
+  transition: color 0.4s var(--suave);
+}
+
+.redes a:hover {
+  color: var(--terracota);
+}
+
+.redes svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.lema {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.copyright {
+  margin-block: 16px 0;
+  color: var(--salvia);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+:focus-visible {
+  outline-color: var(--crema);
+}

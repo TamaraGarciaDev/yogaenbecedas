@@ -1,0 +1,421 @@
+/* Estilos globales */
+
+:root {
+  /* Paleta */
+  --crema: #fefae0;
+  --arena: #faedcd;
+  --salvia-claro: #e9edc9;
+  --salvia: #ccd5ae;
+  --terracota: #d4a373;
+
+  /* Tonos oscuros derivados de la paleta: solo para texto y pie, donde hace falta contraste */
+  --terracota-oscuro: #96602e;
+  --oliva: #5a6349;
+  --oliva-oscuro: #3f4a32;
+
+  --fuente-titulos: 'DM Serif Display', Georgia, serif;
+  --fuente-acento: 'Caveat', cursive;
+  --fuente-texto: 'Nunito Sans', 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--oliva-oscuro);
+  font-family: var(--fuente-texto);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--terracota-oscuro);
+  outline-offset: 2px;
+}
+
+/*
+ * Contenedor centrado: limita el ancho del contenido y deja espacio a los lados.
+ * - max-width: ancho máximo de la columna central en pantallas grandes.
+ * - margin-inline: auto: reparte el espacio sobrante a izquierda y derecha.
+ * - padding-inline: margen lateral mínimo, que crece con el ancho de la pantalla (entre 16px y 48px).
+ */
+.contenedor {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 5vw, 48px);
+}
+
+/* Palabra destacada en los títulos */
+.acento {
+  color: var(--terracota-oscuro);
+  font-family: var(--fuente-acento);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.15em;
+}
+
+/* Texto pequeño en mayúsculas sobre los títulos */
+.antetitulo {
+  margin: 0 0 12px;
+  color: var(--oliva);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--terracota);
+  color: var(--oliva-oscuro);
+  font: 700 0.95rem var(--fuente-texto);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.4s var(--suave),
+    transform 0.4s var(--suave),
+    box-shadow 0.4s var(--suave);
+}
+
+.boton:hover {
+  background: var(--arena);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(63 74 50 / 12%);
+}
+
+/* La flecha de los botones avanza un poco al pasar por encima */
+.boton span {
+  transition: transform 0.4s var(--suave);
+}
+
+.boton:hover span {
+  transform: translateX(4px);
+}
+
+.boton-oscuro {
+  background: var(--oliva-oscuro);
+  color: var(--crema);
+}
+
+.boton-oscuro:hover {
+  background: var(--oliva);
+}
+
+/* Páginas interiores (Sobre mí, Clases, Novedades y Contacto) */
+.pagina {
+  display: block;
+  padding-block: 56px 72px;
+}
+
+.pagina h1 {
+  font-size: clamp(2.2rem, 5vw, 3rem);
+}
+
+.pagina h2 {
+  margin-top: 8px;
+  font-size: 1.7rem;
+}
+
+.pagina h3 {
+  font-size: 1.25rem;
+}
+
+.pagina section + section {
+  margin-top: 48px;
+}
+
+.pagina article {
+  margin-top: 20px;
+  padding: 20px 24px;
+  border: 1px solid var(--salvia);
+  border-radius: 16px;
+  background: var(--arena);
+  scroll-margin-top: 24px;
+  transition:
+    transform 0.5s var(--suave),
+    box-shadow 0.5s var(--suave);
+}
+
+.pagina article:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgb(63 74 50 / 8%);
+}
+
+/* Novedad a la que se llega desde un enlace (/novedades#id) */
+.pagina article:target {
+  animation: resaltar 2.4s var(--suave);
+}
+
+.pagina article time {
+  color: var(--oliva);
+  font-size: 0.9rem;
+}
+
+.pagina table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+}
+
+.pagina th,
+.pagina td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--salvia);
+  text-align: left;
+}
+
+.pagina th {
+  background: var(--salvia-claro);
+}
+
+.pagina label {
+  font-weight: 700;
+}
+
+.pagina input,
+.pagina textarea {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 4px;
+  padding: 10px 14px;
+  border: 1px solid var(--salvia);
+  border-radius: 12px;
+  background: var(--crema);
+  color: inherit;
+  font: inherit;
+  transition:
+    border-color 0.3s var(--suave),
+    box-shadow 0.3s var(--suave);
+}
+
+.pagina input:focus,
+.pagina textarea:focus {
+  border-color: var(--terracota);
+  box-shadow: 0 0 0 4px rgb(212 163 115 / 22%);
+}
+
+.pagina form button {
+  display: inline-flex;
+  padding: 11px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--terracota);
+  color: var(--oliva-oscuro);
+  font: 700 0.95rem var(--fuente-texto);
+  cursor: pointer;
+  transition:
+    background-color 0.4s var(--suave),
+    transform 0.4s var(--suave);
+}
+
+.pagina form button:hover {
+  background: var(--arena);
+  transform: translateY(-2px);
+}
+
+/* Llamada a la acción al final de una página (Inicio y Clases) */
+.llamada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-block: 24px;
+  padding: 24px clamp(24px, 7vw, 88px);
+  border-radius: 28px;
+  background: var(--arena);
+}
+
+.llamada h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+}
+
+.llamada p {
+  margin: 4px 0 0;
+}
+
+@media (max-width: 860px) {
+  .llamada {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/*
+ * Ficha de datos con iconos (horario y precio en Clases, teléfono y email en Contacto).
+ * Estructura: <aside class="ficha"><dl><div class="dato"><dt><span class="icono">svg</span>Título</dt><dd>…</dd></div>…
+ */
+.ficha {
+  padding: 8px 28px;
+  border-radius: 24px;
+  background: var(--crema);
+  box-shadow: 0 14px 36px rgb(63 74 50 / 10%);
+}
+
+.ficha dl {
+  margin: 0;
+}
+
+/* Cada dato deja a la izquierda el hueco de su icono */
+.ficha .dato {
+  position: relative;
+  min-height: 84px;
+  padding: 20px 0 20px 60px;
+}
+
+.ficha .dato + .dato {
+  border-top: 1px solid var(--salvia);
+}
+
+.ficha .icono {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--salvia-claro);
+}
+
+.ficha .dato:nth-child(2) .icono {
+  background: var(--arena);
+}
+
+.ficha .icono svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--oliva-oscuro);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ficha dt {
+  color: var(--oliva);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.ficha dd {
+  margin: 4px 0 0;
+}
+
+.ficha a {
+  color: var(--oliva-oscuro);
+  font-weight: 700;
+  text-decoration-color: var(--terracota);
+  text-underline-offset: 3px;
+  transition: text-underline-offset 0.4s var(--suave);
+}
+
+.ficha a:hover {
+  text-underline-offset: 6px;
+}
+
+/* Enlace a Google Maps: todo el bloque del dato es clicable */
+.ficha .mapa::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+
+.ficha .dato:has(.mapa) {
+  cursor: pointer;
+}
+
+.ficha .dato:has(.mapa) .icono {
+  transition:
+    background-color 0.4s var(--suave),
+    transform 0.4s var(--suave);
+}
+
+.ficha .dato:has(.mapa:hover) .icono,
+.ficha .dato:has(.mapa:focus-visible) .icono {
+  background: var(--terracota);
+  transform: translateY(-3px);
+}
+
+.ficha .dato:has(.mapa:hover) .mapa {
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 760px) {
+  .ficha {
+    width: min(100%, 420px);
+    margin-inline: auto;
+  }
+}
+
+/*
+ * Franja verde de cabecera de las páginas interiores (Clases, Novedades y Contacto):
+ * texto a la izquierda y, opcionalmente, algo a la derecha.
+ */
+.franja {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(40px, 7vw, 72px);
+  background: var(--salvia-claro);
+}
+
+.franja-rejilla {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 72px);
+}
+
+.franja-intro {
+  max-width: 30rem;
+  margin-block: 16px 0;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 760px) {
+  .franja-rejilla {
+    grid-template-columns: 1fr;
+  }
+
+  .franja-texto {
+    text-align: center;
+  }
+
+  .franja-intro {
+    margin-inline: auto;
+  }
+}

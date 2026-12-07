@@ -1,0 +1,543 @@
+/* Hero */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 480px;
+  overflow: hidden;
+  background: var(--salvia-claro);
+}
+
+.hero-contenido {
+  position: relative;
+}
+
+.hero h1 {
+  max-width: 7.8em;
+  font-size: clamp(2.6rem, 6vw, 3.6rem);
+}
+
+.hero-texto {
+  max-width: 28rem;
+  margin-block: 20px 28px;
+  font-size: 1.1rem;
+}
+
+.hero-foto {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(62%, 820px);
+  height: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 32%);
+}
+
+/*
+ * La cruz está al 60% del ancho de la foto. Al ampliarla un 25% y desplazarla a la
+ * izquierda, la cruz queda en el centro del recuadro.
+ */
+.hero-foto img {
+  width: 125%;
+  max-width: none;
+  height: 100%;
+  margin-left: -25%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.hero-sol,
+.hero-esquina {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.hero-sol {
+  top: 66px;
+  right: 14px;
+  width: 60px;
+  height: 60px;
+  background: var(--terracota);
+}
+
+.hero-esquina {
+  top: -80px;
+  right: -70px;
+  width: 180px;
+  height: 180px;
+  background: var(--salvia);
+}
+
+.hero-rama {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 80%;
+  width: auto;
+}
+
+.hero-hoja {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 50%;
+  width: auto;
+}
+
+/* Beneficios */
+.beneficios {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  padding-block: 40px 44px;
+  text-align: center;
+}
+
+.beneficios h2 {
+  margin-top: 12px;
+  font-size: 1.25rem;
+}
+
+.beneficios p {
+  max-width: 13rem;
+  margin: 8px auto 0;
+  color: var(--oliva);
+}
+
+.icono {
+  display: inline-grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--salvia-claro);
+}
+
+.icono-arena {
+  background: var(--arena);
+}
+
+.icono svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: var(--oliva-oscuro);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icono-arena svg {
+  stroke: var(--terracota-oscuro);
+}
+
+/* Sobre mí */
+.sobre-mi {
+  position: relative;
+  overflow: hidden;
+  padding-block: 40px;
+  background: var(--salvia-claro);
+}
+
+.sobre-mi-rejilla {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 56px;
+}
+
+.sobre-mi h2 {
+  max-width: 12.5em;
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+}
+
+.sobre-mi p:not(.antetitulo) {
+  max-width: 27rem;
+  margin-block: 16px 24px;
+}
+
+.sobre-mi-foto {
+  position: relative;
+}
+
+.sobre-mi-foto::before {
+  content: '';
+  position: absolute;
+  top: 8%;
+  left: -6%;
+  width: 40%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--terracota);
+}
+
+.sobre-mi-foto img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  border-radius: 58% 42% 46% 54% / 52% 48% 56% 44%;
+}
+
+.sobre-mi-hoja {
+  position: absolute;
+  right: -40px;
+  bottom: -10px;
+  height: 70%;
+  width: auto;
+  opacity: 0.5;
+}
+
+/* Clases y novedades */
+.seccion {
+  padding-block: 48px 8px;
+}
+
+.seccion h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+}
+
+.seccion-texto {
+  max-width: 38rem;
+  margin-block: 10px 0;
+  color: var(--oliva);
+}
+
+.kundalini-cabecera {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 40px;
+}
+
+.kundalini-cabecera app-serpiente {
+  height: 210px;
+  width: auto;
+  margin-right: 8%;
+}
+
+.paneles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.panel {
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: var(--salvia-claro);
+}
+
+.panel-arena {
+  background: var(--arena);
+}
+
+.panel h3 {
+  font-size: 1.45rem;
+}
+
+.panel dl {
+  margin: 14px 0 0;
+}
+
+.panel dt {
+  font-weight: 700;
+}
+
+.panel dd {
+  margin: 2px 0 14px;
+  color: var(--oliva);
+}
+
+.panel dd:last-child {
+  margin-bottom: 0;
+}
+
+.kundalini-enlace {
+  margin-top: 24px;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjetas li {
+  display: grid;
+}
+
+.tarjeta {
+  position: relative;
+  display: block;
+  padding: 10px 14px 16px;
+  border: 1px solid var(--salvia);
+  border-radius: 14px;
+  background: var(--crema);
+  box-shadow: 0 4px 12px rgb(63 74 50 / 8%);
+  text-decoration: none;
+}
+
+.tarjeta h3 {
+  margin-top: 12px;
+  font-size: 1.15rem;
+}
+
+.tarjeta p {
+  margin: 6px 0 0;
+  color: var(--oliva);
+  font-size: 0.92rem;
+}
+
+.tarjeta time {
+  color: var(--oliva);
+  font-size: 0.85rem;
+}
+
+.novedades {
+  padding-bottom: 48px;
+}
+
+.ver-todas {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--terracota-oscuro);
+  font-weight: 700;
+}
+
+/* Las reseñas (carrusel) están en src/app/componentes/resenas */
+
+/* La llamada a la acción (.llamada) está en src/styles.css: se usa también en Clases */
+
+/* Pantallas medianas */
+@media (max-width: 860px) {
+  /* Foto más baja para que quepa en pantalla junto con el texto */
+  .hero {
+    --alto-foto: clamp(170px, 26vh, 230px);
+    display: block;
+    min-height: 0;
+  }
+
+  .hero-foto {
+    position: static;
+    width: 100%;
+    height: var(--alto-foto);
+    mask-image: none;
+  }
+
+  .hero-contenido {
+    padding-block: 24px 32px;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-texto {
+    margin-block: 14px 20px;
+  }
+
+  /* Adornos sobre la foto, como en escritorio pero más pequeños */
+  .hero-esquina {
+    top: -52px;
+    right: -46px;
+    width: 120px;
+    height: 120px;
+  }
+
+  .hero-sol {
+    top: 42px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-hoja {
+    top: calc(var(--alto-foto) - 110px);
+    right: auto;
+    bottom: auto;
+    left: 0;
+    height: 110px;
+  }
+
+  .hero-rama,
+  .sobre-mi-hoja {
+    display: none;
+  }
+
+  .beneficios {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sobre-mi-rejilla {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .kundalini-cabecera,
+  .paneles {
+    grid-template-columns: 1fr;
+  }
+
+  .kundalini-cabecera app-serpiente {
+    display: none;
+  }
+
+  /* Títulos de sección y botones centrados */
+  .hero-contenido .antetitulo,
+  .hero h1,
+  .sobre-mi .antetitulo,
+  .sobre-mi h2,
+  .seccion .antetitulo,
+  .seccion h2 {
+    text-align: center;
+  }
+
+  .hero h1,
+  .sobre-mi h2 {
+    margin-inline: auto;
+  }
+
+  .hero .boton,
+  .sobre-mi .boton,
+  .kundalini-enlace {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+  }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+  .beneficios {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*
+ * Animaciones (los keyframes están en src/animaciones.css).
+ * Ritmos lentos y desacompasados entre sí para que el conjunto se sienta tranquilo y natural.
+ */
+
+/* Hero: al cargar, el texto aparece poco a poco y la foto se aleja despacio */
+.hero-contenido > * {
+  animation: entrar 1.1s var(--suave) backwards;
+}
+
+.hero-contenido > :nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.hero-contenido > :nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.hero-contenido > :nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+.hero-foto img {
+  animation: acercar 3s var(--suave) backwards;
+}
+
+/* El sol sigue el ritmo de una respiración: 4 s inspirar, 4 s espirar */
+.hero-sol {
+  animation: respirar var(--respiracion) ease-in-out infinite;
+}
+
+.hero-esquina {
+  animation: flotar 12s ease-in-out infinite;
+}
+
+/* La rama cuelga desde arriba y la hoja nace desde abajo: cada una se mece desde su punto de apoyo */
+.hero-rama {
+  transform-origin: top left;
+  animation: mecer 9s ease-in-out infinite;
+}
+
+.hero-hoja {
+  transform-origin: bottom right;
+  animation: mecer 7s ease-in-out infinite reverse;
+}
+
+/* Beneficios: el icono se eleva al pasar por encima */
+.icono {
+  transition: transform 0.6s var(--suave);
+}
+
+.beneficios article:hover .icono {
+  transform: translateY(-6px) scale(1.05);
+}
+
+/* Fotos con forma orgánica y adornos */
+.sobre-mi-foto img {
+  animation: forma-organica 16s ease-in-out infinite;
+}
+
+.sobre-mi-foto::before {
+  animation: flotar 10s ease-in-out infinite;
+}
+
+.sobre-mi-hoja {
+  transform-origin: bottom center;
+  animation: mecer 8s ease-in-out infinite;
+}
+
+/* Parallax (directiva appScroll): los círculos de color se quedan un poco atrás al hacer scroll */
+.hero-sol {
+  translate: 0 calc(var(--recorrido, 0px) * 0.3);
+}
+
+.hero-esquina {
+  translate: 0 calc(var(--recorrido, 0px) * 0.15);
+}
+
+.sobre-mi-foto::before {
+  translate: 0 calc(var(--recorrido, 0px) * 0.08);
+}
+
+/* Tarjetas de novedades */
+.tarjeta {
+  transition:
+    transform 0.5s var(--suave),
+    box-shadow 0.5s var(--suave),
+    border-color 0.5s var(--suave);
+}
+
+.tarjeta:hover {
+  border-color: var(--terracota);
+  box-shadow: 0 12px 28px rgb(63 74 50 / 14%);
+  transform: translateY(-4px);
+}
+
+.tarjeta a {
+  transition: color 0.4s var(--suave);
+}
+
+.tarjeta a:hover {
+  color: var(--terracota-oscuro);
+}
+
+.ver-todas {
+  text-underline-offset: 3px;
+  transition: text-underline-offset 0.4s var(--suave);
+}
+
+.ver-todas:hover {
+  text-underline-offset: 6px;
+}
+
+/* Escritorio: imágenes algo más pequeñas (la foto del hero se queda igual) */
+@media (min-width: 861px) {
+  .sobre-mi-foto {
+    width: min(100%, 320px);
+    justify-self: center;
+  }
+
+  .kundalini-cabecera app-serpiente {
+    height: 180px;
+  }
+}

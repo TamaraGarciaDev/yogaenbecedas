@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 220" width="160" height="220" fill="none" stroke="#3f4a32" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M80 215C50 150 50 80 100 10c25 70 15 150-20 205z"/>
+  <path d="M80 215c5-75 12-135 20-205"/>
+  <path d="M80 215C40 180 15 140 8 100c42 5 67 50 72 115z"/>
+  <path d="M80 215C65 170 40 130 8 100"/>
+  <path d="M82 215c28-30 53-50 73-95-40 5-65 45-73 95z"/>
+  <path d="M82 215c20-40 45-70 73-95"/>
+</svg>

@@ -19,7 +19,7 @@ const RESENAS: Resena[] = [
   {
     nombre: 'Aurora',
     texto:
-      'Gracias al Maestro Shat Kirpal, he aprendido a inhalar paz y exhalar estrés.\n' +
+      'Gracias al Maestro Sat Kirpal Singh, he aprendido a inhalar paz y exhalar estrés.\n' +
       'Clases de yoga en plena naturaleza es un regalo que podemos disfrutar en mi pueblo.',
   },
   {
@@ -27,12 +27,12 @@ const RESENAS: Resena[] = [
     texto:
       'Feliz de tener yoga en mi pueblo. Pueblo rural, de la España vaciada.\n' +
       'El yoga nos aporta salud, ejercicio para estar activos y punto de convivencia.\n' +
-      'Gracias Shat Kirpal.',
+      'Gracias Sat.',
   },
   {
     nombre: 'Gema',
     texto:
-      'Llevamos un año haciendo yoga….. muy agradecida a Sar por darnos la oportunidad de ' +
+      'Llevamos un año haciendo yoga….. muy agradecida a Sat Kirpal Singh por darnos la oportunidad de ' +
       'practicarlo con un profesor como él.\n' +
       'Aunque somos un grupo pequeño él sigue al pie del cañón!!!!!\n' +
       'Gracias profe!!!',

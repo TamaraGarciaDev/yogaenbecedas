@@ -97,8 +97,8 @@
   font-size: 1.25rem;
 }
 
-.beneficios p {
-  max-width: 13rem;
+.beneficios article p {
+  max-width: 16rem;
   margin: 8px auto 0;
   color: var(--oliva);
 }
@@ -215,42 +215,48 @@
   margin-right: 8%;
 }
 
-.paneles {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-top: 24px;
+/* Cómo es la práctica: tres tarjetas en verde, arena y verde */
+.practica {
+  margin-top: 28px;
 }
 
-.panel {
-  padding: 24px 28px;
-  border-radius: 20px;
-  background: var(--salvia-claro);
-}
-
-.panel-arena {
-  background: var(--arena);
-}
-
-.panel h3 {
+.practica h3 {
   font-size: 1.45rem;
 }
 
-.panel dl {
-  margin: 14px 0 0;
+.practica dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 16px 0 0;
 }
 
-.panel dt {
-  font-weight: 700;
+.practica dl > div {
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: var(--salvia-claro);
+  transition:
+    transform 0.5s var(--suave),
+    box-shadow 0.5s var(--suave);
 }
 
-.panel dd {
-  margin: 2px 0 14px;
+.practica dl > div:nth-child(2) {
+  background: var(--arena);
+}
+
+.practica dl > div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgb(63 74 50 / 10%);
+}
+
+.practica dt {
+  font-family: var(--fuente-titulos);
+  font-size: 1.2rem;
+}
+
+.practica dd {
+  margin: 6px 0 0;
   color: var(--oliva);
-}
-
-.panel dd:last-child {
-  margin-bottom: 0;
 }
 
 .kundalini-enlace {
@@ -378,7 +384,7 @@
   }
 
   .kundalini-cabecera,
-  .paneles {
+  .practica dl {
     grid-template-columns: 1fr;
   }
 
@@ -540,4 +546,14 @@
   .kundalini-cabecera app-serpiente {
     height: 180px;
   }
+}
+
+/* Frase final de los beneficios, a lo ancho de la fila */
+.beneficios-cierre {
+  grid-column: 1 / -1;
+  max-width: 34rem;
+  margin: 4px auto 0;
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+  line-height: 1.45;
 }

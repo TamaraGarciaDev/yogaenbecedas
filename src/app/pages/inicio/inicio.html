@@ -27,17 +27,6 @@
 
 <section class="contenedor beneficios" aria-label="Beneficios del yoga">
   <article appAparecer>
-    <span class="icono">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M7 25C4 14 12 6 26 5c1 14-7 22-19 20z" />
-        <path d="M7 25 19 12" />
-      </svg>
-    </span>
-    <h2>Reduce el estrés</h2>
-    <p>Calma tu mente y mejora tu estado de ánimo.</p>
-  </article>
-
-  <article appAparecer="120">
     <span class="icono icono-arena">
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <path d="M16 5c3.500 4 5 8 5 11.500S19 23 16 25c-3-2-5-5-5-8.500S12.500 9 16 5z" />
@@ -45,24 +34,42 @@
         <path d="M21 11c2.500-1.200 5-1.500 6.500-1.200-.5 6-4 12-11.500 15.200" />
       </svg>
     </span>
-    <h2>Mejora tu flexibilidad</h2>
-    <p>Gana movilidad y cuida tu cuerpo.</p>
+    <h2>Gana flexibilidad</h2>
+    <p>Aporta flexibilidad a los músculos, con especial atención a la cadera y la espalda.</p>
+  </article>
+
+  <article appAparecer="120">
+    <span class="icono">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M4 12h16a4 4 0 1 0-4-4" />
+        <path d="M4 18h21a4 4 0 1 1-4 4" />
+        <path d="M4 24h9" />
+      </svg>
+    </span>
+    <h2>Respira mejor</h2>
+    <p>
+      Reeduca la respiración «paradójica» hacia una respiración diafragmática. El diafragma es el
+      músculo principal de la respiración, aunque la mayoría lo desconoce.
+    </p>
   </article>
 
   <article appAparecer="240">
-    <span class="icono">
+    <span class="icono icono-arena">
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <path
           d="M16 27C8 21 4 16.500 4 11.500 4 8 6.700 5.500 10 5.500c2.500 0 4.700 1.300 6 3.500 1.300-2.200 3.500-3.500 6-3.500 3.300 0 6 2.500 6 6 0 5-4 9.500-12 15.500z"
         />
       </svg>
     </span>
-    <h2>Aumenta tu energía</h2>
-    <p>Siéntete más fuerte y equilibrado/a.</p>
+    <h2>Fortalece el suelo pélvico</h2>
+    <p>
+      Con las bandhas, contracciones del suelo pélvico, se potencia el riego de la zona, que se
+      tonifica y fortalece. Ayuda a prevenir las pérdidas de orina.
+    </p>
   </article>
 
   <article appAparecer="360">
-    <span class="icono icono-arena">
+    <span class="icono">
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <circle cx="16" cy="16" r="6" />
         <path
@@ -70,9 +77,14 @@
         />
       </svg>
     </span>
-    <h2>Conecta contigo</h2>
-    <p>Vive el presente y cultiva tu bienestar interior.</p>
+    <h2>Calma y vitalidad</h2>
+    <p>Reporta calma, sosiego y vitalidad, y tranquiliza las emociones.</p>
   </article>
+
+  <p class="beneficios-cierre" appAparecer="480">
+    Y nos da la posibilidad de <em class="acento">reconciliarnos</em> con nosotros mismos, con los
+    otros y con el Universo.
+  </p>
 </section>
 
 <section class="sobre-mi">
@@ -117,38 +129,31 @@
     <app-serpiente />
   </div>
 
-  <div class="paneles">
-    <article class="panel" appAparecer>
-      <h3>Cómo es la práctica</h3>
-      <dl>
+  <div class="practica" appAparecer>
+    <h3>Cómo es la práctica</h3>
+    <dl>
+      <div>
         <dt>Kriyas</dt>
         <dd>
           Conjuntos de ejercicios dinámicos y repetitivos que combinan posturas (asanas),
           respiración (pranayama) y movimientos específicos.
         </dd>
+      </div>
+      <div>
         <dt>Pranayama y mantras</dt>
         <dd>
-          Respiración consciente y cantos de mantras, como el Adi Mantra al inicio o «Sat Nam», para
-          enfocar la mente y elevar la vibración energética.
+          Respiración consciente y diafragmática, y cantos de mantras como el Adi Mantra al inicio o
+          «Sat Nam», para enfocar la mente y elevar la vibración energética.
         </dd>
-      </dl>
-    </article>
-
-    <article class="panel panel-arena" appAparecer="150">
-      <h3>Beneficios</h3>
-      <dl>
-        <dt>Fortalecimiento físico y glandular</dt>
+      </div>
+      <div>
+        <dt>Bandhas</dt>
         <dd>
-          Estimula el sistema nervioso, equilibra el sistema glandular y aumenta la capacidad
-          pulmonar.
+          Contracciones suaves del suelo pélvico que se mantienen unos segundos y después se
+          sueltan.
         </dd>
-        <dt>Resiliencia y manejo del estrés</dt>
-        <dd>
-          Ayuda a calmar la mente, disolver bloqueos emocionales y potenciar la fuerza de voluntad y
-          la claridad mental.
-        </dd>
-      </dl>
-    </article>
+      </div>
+    </dl>
   </div>
 
   <a class="boton kundalini-enlace" routerLink="/clases" fragment="horario-y-precio"
